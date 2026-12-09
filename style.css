@@ -34,7 +34,7 @@ summary{cursor:pointer}
   min-height: 100svh;
   display: flex;
   flex-direction: column;
-  background: #dce8f5 url("/intro-v2.webp") center / cover no-repeat;
+  background: #dce8f5 url("/intro-v3.webp") center / cover no-repeat;
 }
 .intro-background {
   position: absolute;
@@ -84,8 +84,9 @@ summary{cursor:pointer}
 .home .visit-strip a:hover { color: #284e79; }
 .letter {
   display: inline-block;
-  padding-inline: .12em;
-  margin-inline: -.12em;
+  /* paint box larger than any glyph overhang so the glass fill covers the whole letter */
+  padding: .15em .15em;
+  margin: -.15em -.15em;
   animation: letter-fall .8s cubic-bezier(.22,.74,.24,1) both;
   animation-delay: calc(var(--letter-index) * 95ms);
 }
@@ -195,12 +196,14 @@ body > header { position: relative; z-index: 2; }
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
-  -webkit-text-stroke: clamp(.5px, .065vw, 1px) #ffffff70;
+  /* Edge line drawn from the painted glyph silhouette, so it always hugs the outer edge exactly
+     (text-stroke traced every contour and sat half outside the glass fill). */
+  filter: drop-shadow(.7px 0 0 #ffffff66) drop-shadow(-.7px 0 0 #ffffff66) drop-shadow(0 .7px 0 #ffffff66) drop-shadow(0 -.7px 0 #ffffff66);
 
 }
 .title-line { position: relative; }
 @media (forced-colors: active) {
-  .home .title--glass .letter { background: none; color: CanvasText; -webkit-text-stroke: 0; }
+  .home .title--glass .letter { background: none; color: CanvasText; filter: none; }
 }
 
 @media (max-width: 360px) {
