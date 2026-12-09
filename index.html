@@ -42,6 +42,13 @@ function fitTitle() {
     const cap = parseFloat(getComputedStyle(title).fontSize);
     title.style.fontSize = Math.min(cap, cap * title.clientWidth * 1.02 / title.children[0].offsetWidth) + 'px';
   }
+  // Phones: stretch the title vertically so it nearly fills the space between top and bottom text.
+  let tall = 1;
+  title.style.transform = '';
+  if (phone.matches && title.offsetHeight) {
+    tall = Math.min(1.8, Math.max(1, title.parentElement.clientHeight * .97 / title.offsetHeight));
+    title.style.transform = 'scaleY(' + tall + ')';
+  }
   const body = document.body.getBoundingClientRect();
   const cover = glassImage ? Math.max(body.width / backdrop.naturalWidth, body.height / backdrop.naturalHeight) : 0;
   const width = backdrop.naturalWidth * cover;
@@ -53,10 +60,10 @@ function fitTitle() {
     if (!glassImage) continue;
     const rect = line.getBoundingClientRect();
     line.style.setProperty('--glass-width', width / stretch + 'px');
-    line.style.setProperty('--glass-height', height + 'px');
+    line.style.setProperty('--glass-height', height / tall + 'px');
     for (const letter of line.children) {
       const x = ((body.width - width) / 2 + body.left - rect.left) / stretch - letter.offsetLeft;
-      const y = (body.height - height) / 2 + body.top - rect.top - letter.offsetTop;
+      const y = ((body.height - height) / 2 + body.top - rect.top) / tall - letter.offsetTop;
       letter.style.setProperty('--glass-x', x + 'px');
       letter.style.setProperty('--glass-y', y + 'px');
     }
