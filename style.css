@@ -112,7 +112,7 @@ summary{cursor:pointer}
   --iri:linear-gradient(100deg,#f7c6dc,#c3d6ff 35%,#bdeee0 65%,#dccbff);--radius:22px;--blur:blur(26px) saturate(1.5);
   position:relative;isolation:isolate;display:flex;flex-direction:column;min-height:100svh;background:var(--bg);color:var(--ink);font-weight:300;letter-spacing:-.005em}
 .sub::before{content:"";position:fixed;inset:0;z-index:-2;pointer-events:none;
-  background:linear-gradient(155deg,#f9e6ef 0%,#f3f4f7 38%,#f3f4f7 62%,#e2eafa 100%)}
+  background:linear-gradient(155deg,#f3f4f7 0%,#f3f4f7 55%,#e2eafa 100%)}
 .sub::after{content:"";position:fixed;inset:0;z-index:100;pointer-events:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .6 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");background-size:180px;opacity:.07;mix-blend-mode:multiply}
 .sub main{flex:1}
 .sub ::selection{background:#c3d6ff55}

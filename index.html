@@ -50,7 +50,7 @@ function fitTitle() {
     title.style.fontSize = size + 'px';
     const room = title.parentElement.clientHeight * .97;
     if (title.offsetHeight > room) title.style.fontSize = size * room / title.offsetHeight + 'px';
-    tall = Math.min(2, Math.max(1, room / title.offsetHeight));
+    tall = Math.max(1, Math.min(2, room / title.offsetHeight) * .8);
     title.style.transform = 'scaleY(' + tall + ')';
   }
   const body = document.body.getBoundingClientRect();
