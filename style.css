@@ -362,3 +362,16 @@ header nav{min-height:68px}
   .home .poster h1{font-size:27svh}
   .kv-info dd{font-size:.8rem}
 }
+
+/* Directions: route card */
+.route ul{margin:0;padding:0;list-style:none;display:grid;gap:12px}
+.route li{line-height:1.5}
+.route b{font-weight:500}
+.route .line{display:inline-grid;place-items:center;width:1.5em;height:1.5em;margin-right:10px;border-radius:50%;font-size:.78em;font-weight:700;color:#fff;vertical-align:.12em}
+.line--7{background:#747f00}.line--5{background:#996cac}
+.route .buses{display:block;margin-top:4px;font-size:.88rem;color:var(--muted)}
+.route .bus{display:inline-block;margin:0 6px 0 0;padding:1px 8px;border-radius:99px;font-size:.72rem;font-weight:500;color:#fff;vertical-align:.1em}
+.route .bus:not(:first-child){margin-left:8px}
+.bus--blue{background:#3d5bab}.bus--green{background:#5a9a3a}.bus--red{background:#d1473a}
+.route dd{font-size:clamp(1rem,1.6vw,1.12rem)}
+.stack>.route{margin-top:0}
