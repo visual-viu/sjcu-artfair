@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="ko">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="제1회 세종사이버대학교 아트페어"><title>제1회 세종사이버대학교 아트페어</title><link rel="preload" as="image" href="/intro-v2.webp"><link rel="stylesheet" href="/style.css"></head>
+<body class="home">
+<video class="intro-background" src="/intro-v2.mp4" poster="/intro-v2.webp" muted loop playsinline aria-hidden="true"></video>
+<a class="skip" href="#main">본문 바로가기</a>
+<header><nav aria-label="주 메뉴"><a class="brand" href="/">ARTFAiR</a><button type="button" class="nav-toggle" aria-expanded="false" aria-controls="site-links" aria-label="메뉴 열기"><span aria-hidden="true"></span></button><div class="nav-links" id="site-links"><details class="nav-group" name="site-nav"><summary>아트페어 소개</summary><div class="nav-panel"><a href="/about/">아트페어 소개</a><a href="/about/#faq">FAQ</a><a href="/about/#directions">오시는 길</a></div></details><details class="nav-group" name="site-nav"><summary>참가작</summary><div class="nav-panel"><a href="/works/">참가작 전체</a><a href="/works/ai-creation/">AI창작학과</a><a href="/works/comics-animation/">만화애니메이션학과</a><a href="/works/applied-ai/">AI실무활용학과</a></div></details><details class="nav-group" name="site-nav"><summary>아트페어 소식</summary><div class="nav-panel"><a href="/news/">아트페어 소식 게시판</a></div></details></div></nav></header>
+<main id="main" tabindex="-1">
+<section class="hero" aria-labelledby="title"><div class="frame">
+<p class="hero-label">제1회 세종사이버대학교 아트페어</p>
+<div class="poster"><h1 id="title" aria-label="ART FAIR"><span class="title-line"><span class="letter" style="--letter-index:0">A</span><span class="letter" style="--letter-index:1">R</span><span class="letter" style="--letter-index:2">T</span></span><span class="title-line"><span class="letter" style="--letter-index:3">F</span><span class="letter" style="--letter-index:4">A</span><span class="letter" style="--letter-index:5">I</span><span class="letter" style="--letter-index:6">R</span></span></h1>
+
+</div>
+<div class="visit-strip"><p><strong><time datetime="2027-02-18">2027.02.18</time> – <time datetime="2027-02-23">02.23</time></strong><small>세종대학교 세종뮤지엄갤러리</small></p><a class="pill" href="/about/#visit">관람 안내</a></div>
+</div></section></main>
+<script>
+const backgroundVideo = document.querySelector('.intro-background');
+const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+function syncBackground() {
+  if (reducedMotion.matches) {
+    backgroundVideo.pause();
+  } else {
+    backgroundVideo.play().catch(() => {});
+  }
+}
+reducedMotion.addEventListener('change', syncBackground);
+syncBackground();
+
+const title = document.querySelector('#title');
+const backdrop = new Image();
+let glassImage;
+function fitTitle() {
+  const body = document.body.getBoundingClientRect();
+  const cover = glassImage ? Math.max(body.width / backdrop.naturalWidth, body.height / backdrop.naturalHeight) : 0;
+  const width = backdrop.naturalWidth * cover;
+  const height = backdrop.naturalHeight * cover;
+  for (const line of title.children) {
+    if (!line.offsetWidth) continue;
+    const stretch = (title.clientWidth - 2) / line.offsetWidth;
+    line.style.setProperty('--fit', stretch);
+    if (!glassImage) continue;
+    const rect = line.getBoundingClientRect();
+    line.style.setProperty('--glass-width', width / stretch + 'px');
+    line.style.setProperty('--glass-height', height + 'px');
+    for (const letter of line.children) {
+      const x = ((body.width - width) / 2 + body.left - rect.left) / stretch - letter.offsetLeft;
+      const y = (body.height - height) / 2 + body.top - rect.top - letter.offsetTop;
+      letter.style.setProperty('--glass-x', x + 'px');
+      letter.style.setProperty('--glass-y', y + 'px');
+    }
+  }
+}
+backdrop.addEventListener('load', () => {
+  const canvas = document.createElement('canvas');
+  canvas.width = 360;
+  canvas.height = Math.round(backdrop.naturalHeight * canvas.width / backdrop.naturalWidth);
+  const context = canvas.getContext('2d');
+  if (!context || !CSS.supports('background-clip', 'text')) return;
+  context.drawImage(backdrop, 0, 0, canvas.width, canvas.height);
+  // Blur a small copy of the hero image, then show it only inside the glyphs.
+  context.filter = 'blur(3px)';
+  context.drawImage(backdrop, -6, -6, canvas.width + 12, canvas.height + 12);
+  glassImage = canvas.toDataURL('image/jpeg', .84);
+  title.style.setProperty('--glass-image', 'url(' + glassImage + ')');
+  fitTitle();
+  title.classList.add('title--glass');
+});
+backdrop.src = '/intro-v2.webp';
+new ResizeObserver(fitTitle).observe(document.body);
+document.fonts.ready.then(fitTitle);
+</script>
+<script src="/menu.js" defer></script>
+</body></html>
