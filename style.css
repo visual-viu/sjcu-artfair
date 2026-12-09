@@ -86,12 +86,7 @@ summary{cursor:pointer}
 }
 
 .home .title--glass .letter {
-  background-image:
-    linear-gradient(150deg, #fffef8d9, #f1f8ffb8 68%, #eef7ffcb),
-    var(--glass-image);
-  background-size: 100% 100%, var(--glass-width) var(--glass-height);
-  background-position: center, var(--glass-x) var(--glass-y);
-  background-repeat: no-repeat;
+  background-image: linear-gradient(150deg, #fffef8b3, #f1f8ff7a 68%, #eef7ff99);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
@@ -345,7 +340,7 @@ header nav{min-height:68px}
   .home .poster h1{width:100%;min-width:0;transform-origin:center}
   /* phones: no thin outline (it misaligned under the vertical stretch); a soft shadow cast to the left
      separates each letter from the one it overlaps; lighter white */
-  .home .title--glass .letter{filter:drop-shadow(-.04em .015em .06em #0f1f3d26);background-image:linear-gradient(150deg,#fffef8a6,#f1f8ff80 68%,#eef7ff99),var(--glass-image)}
+  .home .title--glass .letter{filter:drop-shadow(-.04em .015em .06em #0f1f3d26);background-image:linear-gradient(150deg,#fffef8b3,#f1f8ff80 68%,#eef7ff99)}
   .kv-foot{grid-template-columns:minmax(0,1fr) auto;row-gap:10px}
   .kv-info{column-gap:22px}
   .kv-info dd{font-size:.86rem}

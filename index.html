@@ -31,8 +31,6 @@ reducedMotion.addEventListener('change', syncBackground);
 syncBackground();
 
 const title = document.querySelector('#title');
-const backdrop = new Image();
-let glassImage;
 const phone = matchMedia('(max-width: 650px)');
 function fitTitle() {
   // Phones: no horizontal stretch. FAIR spans the screen plus a little (F and R crop a hair),
@@ -53,42 +51,13 @@ function fitTitle() {
     tall = Math.max(1, Math.min(2, room / title.offsetHeight) * .8);
     title.style.transform = 'scaleY(' + tall + ')';
   }
-  const body = document.body.getBoundingClientRect();
-  const cover = glassImage ? Math.max(body.width / backdrop.naturalWidth, body.height / backdrop.naturalHeight) : 0;
-  const width = backdrop.naturalWidth * cover;
-  const height = backdrop.naturalHeight * cover;
   for (const line of title.children) {
-    if (!line.offsetWidth) continue;
-    const stretch = phone.matches ? 1 : (title.clientWidth - 2) / line.offsetWidth;
-    line.style.setProperty('--fit', stretch);
-    if (!glassImage) continue;
-    const rect = line.getBoundingClientRect();
-    line.style.setProperty('--glass-width', width / stretch + 'px');
-    line.style.setProperty('--glass-height', height / tall + 'px');
-    for (const letter of line.children) {
-      const x = ((body.width - width) / 2 + body.left - rect.left) / stretch - letter.offsetLeft;
-      const y = ((body.height - height) / 2 + body.top - rect.top) / tall - letter.offsetTop;
-      letter.style.setProperty('--glass-x', x + 'px');
-      letter.style.setProperty('--glass-y', y + 'px');
-    }
+    if (line.offsetWidth) line.style.setProperty('--fit', phone.matches ? 1 : (title.clientWidth - 2) / line.offsetWidth);
   }
 }
-backdrop.addEventListener('load', () => {
-  const canvas = document.createElement('canvas');
-  canvas.width = 360;
-  canvas.height = Math.round(backdrop.naturalHeight * canvas.width / backdrop.naturalWidth);
-  const context = canvas.getContext('2d');
-  if (!context || !CSS.supports('background-clip', 'text')) return;
-  context.drawImage(backdrop, 0, 0, canvas.width, canvas.height);
-  // Blur a small copy of the hero image, then show it only inside the glyphs.
-  context.filter = 'blur(3px)';
-  context.drawImage(backdrop, -6, -6, canvas.width + 12, canvas.height + 12);
-  glassImage = canvas.toDataURL('image/jpeg', .84);
-  title.style.setProperty('--glass-image', 'url(' + glassImage + ')');
-  fitTitle();
-  title.classList.add('title--glass');
-});
-backdrop.src = '/intro-v3.webp';
+// See-through glass letters: a translucent white fill clipped to the glyphs, so the video moves behind them.
+if (CSS.supports('background-clip', 'text') || CSS.supports('-webkit-background-clip', 'text')) title.classList.add('title--glass');
+fitTitle();
 // Refit whenever the page or a title line changes size (the web font can swap in late).
 const refit = new ResizeObserver(() => requestAnimationFrame(fitTitle));
 refit.observe(document.body);
