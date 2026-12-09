@@ -34,6 +34,7 @@ const links = document.querySelector('#site-links');
 function setNavigationOpen(open) {
   toggle.setAttribute('aria-expanded', String(open));
   toggle.setAttribute('aria-label', open ? '메뉴 닫기' : '메뉴 열기');
+  document.documentElement.classList.toggle('nav-open', open);
   if (!open) for (const menu of menus) menu.open = false;
 }
 toggle.addEventListener('click', () => {
@@ -50,3 +51,16 @@ document.addEventListener('keydown', (event) => {
     toggle.focus();
   }
 });
+
+matchMedia('(max-width: 650px)').addEventListener('change', (event) => {
+  if (!event.matches) setNavigationOpen(false);
+});
+
+// FAQ: keep only one answer open (fallback for browsers without <details name>).
+const faqItems = document.querySelectorAll('.faq-item');
+for (const item of faqItems) {
+  item.addEventListener('toggle', () => {
+    if (!item.open) return;
+    for (const other of faqItems) if (other !== item) other.open = false;
+  });
+}
