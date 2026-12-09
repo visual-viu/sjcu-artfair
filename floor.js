@@ -1,17 +1,17 @@
 // Floor plan: hover shows the space name, click (or Enter/Space) shows its details beside the map.
 (() => {
-  const map = document.querySelector('.floor-map');
-  if (!map) return;
-  const stage = map.parentElement;
+  const stage = document.querySelector('.floor-stage');
+  if (!stage) return;
   const tip = stage.querySelector('.floor-tip');
   const info = document.querySelector('#zone-info');
-  const zones = [...map.querySelectorAll('.zone')];
+  const zones = [...stage.querySelectorAll('.zone')];
   const buttons = [...document.querySelectorAll('.zone-btn')];
   const name = id => document.querySelector('#zone-' + id).content.querySelector('h2').textContent;
 
   function select(id) {
     info.replaceChildren(document.querySelector('#zone-' + id).content.cloneNode(true));
     for (const z of zones) z.setAttribute('aria-pressed', String(z.dataset.zone === id));
+    for (const c of stage.querySelectorAll('.callout')) c.classList.toggle('is-on', c.dataset.for === id);
     for (const b of buttons) b.setAttribute('aria-pressed', String(b.dataset.zone === id));
   }
   function showTip(zone, x, y) {
@@ -36,4 +36,14 @@
     });
   }
   for (const b of buttons) b.addEventListener('click', () => select(b.dataset.zone));
+
+  // 입체 / 도면 view switch
+  const views = [...stage.querySelectorAll('.floor-views button')];
+  for (const v of views) v.addEventListener('click', () => {
+    for (const o of views) {
+      o.setAttribute('aria-pressed', String(o === v));
+      stage.querySelector('.floor-map--' + o.dataset.view).toggleAttribute('hidden', o !== v);
+    }
+    tip.hidden = true;
+  });
 })();

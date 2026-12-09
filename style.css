@@ -414,6 +414,29 @@ header nav{min-height:68px}
 .zone--B rect,.zone-btn--B .sw{fill:#cddeec;background:#cddeec}
 .zone--R rect{fill:url(#tile)}
 .zone-btn--R .sw{background:#e4e5e4 linear-gradient(90deg,#1d2a4424 1px,transparent 1px) 0 0/5px 5px}
+.floor-views{display:flex;width:max-content;margin:0 0 6px auto;padding:3px;border-radius:99px;background:#1d2a440d;position:relative;z-index:1}
+.floor-views button{padding:6px 16px;border:0;border-radius:99px;background:none;font:inherit;font-size:.84rem;color:var(--muted);cursor:pointer}
+.floor-views button[aria-pressed=true]{background:#fff;color:var(--ink);font-weight:500;box-shadow:0 1px 4px #1d2a441f}
+.floor-map--iso .iso-shadow{fill:#1d2a4433}
+.floor-map--iso .iso-base{fill:#f6f5f1;stroke:#2b2f3655;stroke-width:.6}
+.floor-map--iso .iso-entry{fill:none;stroke:#9a3b2b;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.floor-map--iso .iso-lobby{font-size:9px;font-weight:700;fill:#9a3b2b;text-anchor:middle}
+.floor-map--iso .w .tp{fill:#fdfdfb;stroke:#fdfdfb;stroke-width:.3}
+.floor-map--iso .w .fx{fill:#d6d4ce;stroke:#d6d4ce;stroke-width:.3}
+.floor-map--iso .w .fy{fill:#c2c0b9;stroke:#c2c0b9;stroke-width:.3}
+.floor-map--iso .w--col .tp{fill:#3a3e45;stroke:#3a3e45}
+.floor-map--iso .w--col .fx{fill:#2b2f36;stroke:#2b2f36}.floor-map--iso .w--col .fy{fill:#1f2228;stroke:#1f2228}
+.floor-map--iso .w{pointer-events:none}
+.floor-map--iso .off{fill:url(#iso-hatch)}
+.floor-map--iso .zone--R rect{fill:url(#iso-tile)}
+.floor-map--iso .callout{pointer-events:none}
+.floor-map--iso .callout path{stroke:#2b2f36;stroke-width:.5}
+.floor-map--iso .callout circle{fill:#2b2f36}
+.floor-map--iso .callout text{text-anchor:middle;paint-order:stroke;stroke:#fbfaf7;stroke-width:3px;stroke-linejoin:round}
+.floor-map[hidden]{display:none}
+.floor-map--iso .callout .cn{font-size:11px;font-weight:700;fill:#22262d}
+.floor-map--iso .callout .cs{font-size:7px;fill:#22262d99}
+.floor-map--iso .callout.is-on .cn{fill:#9a3b2b}.floor-map--iso .callout.is-on path,.floor-map--iso .callout.is-on circle{stroke:#9a3b2b;fill:#9a3b2b}
 .floor-tip{position:absolute;z-index:2;transform:translate(-50%,calc(-100% - 12px));padding:6px 12px;border-radius:4px;background:#2b2f36;color:#fff;font-size:.82rem;white-space:nowrap;pointer-events:none}
 .zone-panel{display:grid;gap:14px}
 .zone-info{min-height:180px;padding:26px;border-radius:var(--radius);background:var(--glass);border:1px solid var(--edge);-webkit-backdrop-filter:var(--blur);backdrop-filter:var(--blur);box-shadow:0 0 0 1px #141b2b0d,inset 0 1px 0 #fff,0 24px 50px -28px #1b2a4a40}
