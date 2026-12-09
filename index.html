@@ -9,12 +9,11 @@
 <section class="hero" aria-labelledby="title"><div class="frame kv">
 <div class="kv-top">
 <p class="kv-name" lang="en">SEJONG CYBER UNIVERSITY<br>ARTFAIR 2027</p>
-<p class="kv-count"><small id="countdown-label">개막까지</small><strong id="countdown">D-71</strong></p>
+<div class="kv-when"><strong id="countdown">D-71</strong><p class="kv-dates"><time datetime="2027-02-18">2027.02.18</time><span lang="en">THU</span> – <time datetime="2027-02-23">02.23</time><span lang="en">TUE</span></p></div>
 </div>
 <div class="poster"><h1 id="title" aria-label="ART FAIR"><span class="title-line"><span class="letter" style="--letter-index:0">A</span><span class="letter" style="--letter-index:1">R</span><span class="letter" style="--letter-index:2">T</span></span><span class="title-line"><span class="letter" style="--letter-index:3">F</span><span class="letter" style="--letter-index:4">A</span><span class="letter" style="--letter-index:5">I</span><span class="letter" style="--letter-index:6">R</span></span></h1></div>
 <div class="kv-foot">
-<p class="kv-dates"><time datetime="2027-02-18">2027.02.18</time><span lang="en">THU</span> – <time datetime="2027-02-23">02.23</time><span lang="en">TUE</span></p>
-<dl class="kv-info"><div><dt>장소</dt><dd>세종대학교 세종뮤지엄갤러리</dd></div><div><dt>관람료</dt><dd>무료 · 예약 없음</dd></div><div class="kv-dept"><dt>참여 학과</dt><dd>AI창작 · 만화애니메이션 · AI실무활용</dd></div></dl>
+<dl class="kv-info"><div><dt>장소</dt><dd>세종대학교 세종뮤지엄갤러리</dd></div><div class="kv-dept"><dt>참여 학과</dt><dd>AI창작 · 만화애니메이션 · AI실무활용</dd></div></dl>
 <a class="pill" href="/about/visit/">관람 안내</a>
 </div>
 </div></section></main>
@@ -75,14 +74,13 @@ new ResizeObserver(fitTitle).observe(document.body);
 document.fonts.ready.then(fitTitle);
 // Countdown to the opening day (Korea time).
 const countdown = document.querySelector('#countdown');
-const countdownLabel = document.querySelector('#countdown-label');
 function syncCountdown() {
   const now = Date.now();
   const open = Date.parse('2027-02-18T00:00:00+09:00');
   const close = Date.parse('2027-02-24T00:00:00+09:00');
-  if (now >= close) { countdownLabel.textContent = '2027 ARTFAIR'; countdown.textContent = '종료'; }
-  else if (now >= open) { countdownLabel.textContent = '지금'; countdown.textContent = '전시 중'; }
-  else { countdownLabel.textContent = '개막까지'; countdown.textContent = 'D-' + Math.ceil((open - now) / 86400000); }
+  if (now >= close) countdown.textContent = '종료';
+  else if (now >= open) countdown.textContent = '전시 중';
+  else countdown.textContent = 'D-' + Math.ceil((open - now) / 86400000);
 }
 syncCountdown();
 setInterval(syncCountdown, 60000);
