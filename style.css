@@ -472,28 +472,6 @@ header nav{min-height:68px}
 .nw{white-space:nowrap}
 .route .bg{white-space:nowrap;display:inline-block;margin-right:10px}
 .route .bus:not(:first-child){margin-left:0}
-.area-map{margin:0;padding:clamp(12px,2vw,20px);border-radius:var(--radius)}
-.area-map svg{display:block;width:100%;height:auto;border-radius:calc(var(--radius) - 8px);background:#fbfbf9;font-family:SpokaHanSansNeo,sans-serif}
-.area-map figcaption{margin:12px 4px 0;font-size:.82rem;color:var(--faint)}
-.am-park{fill:#dcebd6}.am-campus{fill:#e6e9f2;stroke:#c9cfde;stroke-width:1.5}
-.am-area{font-size:15px;font-weight:500;fill:#4f6b48;text-anchor:middle}.am-area--campus{fill:#566173}
-.am-road{stroke:#fff;stroke-width:22;fill:none}
-.area-map svg .am-road{filter:drop-shadow(0 0 1px #1d2a4433)}
-.am-road--s{stroke-width:12}
-.am-road-t{font-size:12px;fill:#8a93a3;letter-spacing:.1em}
-.am-walk{fill:none;stroke:#9a3b2b;stroke-width:3;stroke-dasharray:2 6;stroke-linecap:round}
-.am-walk--n{stroke:#996cac}
-.am-st circle{fill:#fff;stroke:#141b2b;stroke-width:3}.am-st text{font-size:10px;font-weight:700;fill:#141b2b;text-anchor:middle;dominant-baseline:middle}
-.am-lines circle{stroke:#fff;stroke-width:2}.am-lines .l5{fill:#996cac}.am-lines .l7{fill:#747f00}
-.am-lines text{font-size:10px;font-weight:700;fill:#fff;text-anchor:middle;dominant-baseline:central}
-.am-st-t{font-size:13px;font-weight:500;fill:#141b2b;dominant-baseline:middle;paint-order:stroke;stroke:#dcebd6;stroke-width:4px}
-.am-exit{font-size:11.5px;fill:#566173;paint-order:stroke;stroke:#fbfbf9;stroke-width:4px}
-.am-pin path{fill:#9a3b2b}.am-pin circle{fill:#fff}
-.am-dest{font-size:17px;font-weight:700;fill:#141b2b}.am-dest-s{font-size:12px;fill:#566173}
-.am-n path{fill:#141b2b}.am-n text{font-size:11px;font-weight:700;fill:#141b2b;text-anchor:middle}
-.am-tall{display:none!important}
-.am-st-t--b{stroke:#fbfbf9}
-@media (max-width:650px){.am-wide{display:none!important}.am-tall{display:block!important}.am-tall .am-area{font-size:14px}.am-tall .am-dest{font-size:18px}.am-tall .am-exit{font-size:12px}.am-tall .am-st-t{font-size:13.5px}}
 .zone-info::after{content:"";position:absolute;left:0;bottom:0;height:3px;width:100%;background:#9a3b2b;transform:scaleX(0);transform-origin:left;opacity:0}
 .zone-info.is-rolling::after{opacity:.75;animation:zone-roll var(--roll,4s) linear forwards}
 @keyframes zone-roll{to{transform:scaleX(1)}}
