@@ -64,3 +64,20 @@ for (const item of faqItems) {
     for (const other of faqItems) if (other !== item) other.open = false;
   });
 }
+
+// Board: filter rows by title.
+const boardSearch = document.querySelector('[data-board-search]');
+if (boardSearch) {
+  const rows = [...document.querySelectorAll('.board-table tbody tr:not(.board-empty)')];
+  const empty = document.querySelector('.board-empty');
+  boardSearch.addEventListener('input', () => {
+    const term = boardSearch.value.trim().toLowerCase();
+    let shown = 0;
+    for (const row of rows) {
+      const match = row.querySelector('.c-title').textContent.toLowerCase().includes(term);
+      row.hidden = !match;
+      if (match) shown++;
+    }
+    empty.hidden = shown > 0;
+  });
+}
