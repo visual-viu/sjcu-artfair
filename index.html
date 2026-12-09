@@ -86,9 +86,15 @@ backdrop.addEventListener('load', () => {
   title.classList.add('title--glass');
 });
 backdrop.src = '/intro-v3.webp';
-new ResizeObserver(fitTitle).observe(document.body);
+// Refit whenever the page or a title line changes size (the web font can swap in late).
+const refit = new ResizeObserver(() => requestAnimationFrame(fitTitle));
+refit.observe(document.body);
+for (const line of title.children) refit.observe(line);
 phone.addEventListener('change', fitTitle);
 document.fonts.ready.then(fitTitle);
+document.fonts.addEventListener('loadingdone', fitTitle);
+document.fonts.load('400 1em PartialSans').then(fitTitle, () => {});
+addEventListener('load', fitTitle);
 // Countdown to the opening day (Korea time).
 const countdown = document.querySelector('#countdown');
 function syncCountdown() {

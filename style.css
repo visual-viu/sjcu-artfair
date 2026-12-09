@@ -344,7 +344,7 @@ header nav{min-height:68px}
   .home .poster h1{display:flex;flex-direction:column;align-items:center;font-size:30svh;line-height:.8;--track:-.1em}
   .home .poster h1 .title-line{transform:none;transform-origin:center}
   .home .poster{align-self:stretch;display:flex;flex-direction:column;justify-content:center;min-height:0}
-  .home .poster h1{transform-origin:center}
+  .home .poster h1{width:100%;min-width:0;transform-origin:center}
   .kv-foot{grid-template-columns:minmax(0,1fr) auto;row-gap:10px}
   .kv-info{column-gap:22px}
   .kv-info dd{font-size:.86rem}
