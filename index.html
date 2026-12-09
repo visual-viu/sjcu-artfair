@@ -35,19 +35,22 @@ const backdrop = new Image();
 let glassImage;
 const phone = matchMedia('(max-width: 650px)');
 function fitTitle() {
-  // Phones: no horizontal stretch; size the title so its widest line fits the width
-  // (so F and R stay visible), capped by the CSS size.
+  // Phones: no horizontal stretch. FAIR spans the screen plus a little (F and R crop a hair),
+  // ART gets a larger font so it is exactly as wide as FAIR, then the whole title is
+  // stretched vertically to fill the space between the top and bottom text.
+  const [art, fair] = title.children;
   title.style.fontSize = '';
-  if (phone.matches && title.children[0].offsetWidth) {
-    const cap = parseFloat(getComputedStyle(title).fontSize);
-    const widest = Math.max(...[...title.children].map(line => line.offsetWidth));
-    title.style.fontSize = Math.min(cap, cap * title.clientWidth / widest) + 'px';
-  }
-  // Phones: stretch the title vertically so it nearly fills the space between top and bottom text.
-  let tall = 1;
   title.style.transform = '';
-  if (phone.matches && title.offsetHeight) {
-    tall = Math.min(1.8, Math.max(1, title.parentElement.clientHeight * .97 / title.offsetHeight));
+  art.style.fontSize = '';
+  let tall = 1;
+  if (phone.matches && art.offsetWidth && fair.offsetWidth) {
+    const base = parseFloat(getComputedStyle(title).fontSize);
+    art.style.fontSize = fair.offsetWidth / art.offsetWidth + 'em';
+    let size = base * document.documentElement.clientWidth * 1.08 / fair.offsetWidth;
+    title.style.fontSize = size + 'px';
+    const room = title.parentElement.clientHeight * .97;
+    if (title.offsetHeight > room) title.style.fontSize = size * room / title.offsetHeight + 'px';
+    tall = Math.min(2, Math.max(1, room / title.offsetHeight));
     title.style.transform = 'scaleY(' + tall + ')';
   }
   const body = document.body.getBoundingClientRect();
