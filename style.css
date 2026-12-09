@@ -378,26 +378,43 @@ header nav{min-height:68px}
 
 /* Floor plan */
 .floor{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(260px,1fr);gap:20px;align-items:start}
-.floor-stage{position:relative;padding:clamp(16px,3vw,30px);border-radius:var(--radius);background:var(--glass);border:1px solid var(--edge);-webkit-backdrop-filter:var(--blur);backdrop-filter:var(--blur);box-shadow:0 0 0 1px #141b2b0d,inset 0 1px 0 #fff,0 24px 50px -28px #1b2a4a40}
-.floor-map{display:block;width:100%;height:auto;max-height:72svh;overflow:visible;font-family:SpokaHanSansNeo,sans-serif}
+.floor-stage{position:relative;padding:clamp(8px,1.6vw,16px);border-radius:var(--radius);background:#fbfaf7;border:1px solid #1d2a441a;box-shadow:0 24px 50px -30px #1b2a4a40}
+.floor-map{display:block;width:100%;height:auto;max-height:78svh;font-family:SpokaHanSansNeo,sans-serif}
+.floor-map .paper{fill:url(#grid)}
 .floor-map .off{fill:url(#hatch)}
-.floor-map .off-t{font-size:6px;fill:var(--faint);text-anchor:middle;dominant-baseline:middle}
-.floor-map .wall{fill:none;stroke:var(--ink);stroke-width:1.6}
-.floor-map .door path{fill:none;stroke:var(--ink);stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round}
-.floor-map .door path:first-child{stroke:#fff;stroke-width:3}
-.floor-map .door-t{font-size:6px;font-weight:500;fill:var(--muted);text-anchor:middle}
-.floor-map .dims text{font-size:7px;fill:var(--faint);text-anchor:middle}
+.floor-map .off-t{font-size:6px;letter-spacing:.06em;fill:#1d2a4480;text-anchor:middle;dominant-baseline:middle}
+.floor-map .axes path{stroke:#9a3b2b59;stroke-width:.4;stroke-dasharray:8 2 1.5 2;pointer-events:none}
+.floor-map .part path{fill:none;stroke:#2b2f36;stroke-width:.6;stroke-dasharray:3 2;pointer-events:none}
+.floor-map .wall{fill:none;stroke:#2b2f36;stroke-width:3.2;stroke-linecap:square;pointer-events:none}
+.floor-map .wall--in{stroke-width:1.8}
+.floor-map .col rect{fill:#2b2f36;pointer-events:none}
+.floor-map .door path{fill:none;stroke:#2b2f36;stroke-width:.5}
+.floor-map .entry path{fill:none;stroke:#9a3b2b;stroke-width:1.2;stroke-linecap:round;stroke-linejoin:round}
+.floor-map .entry-t{font-size:6.5px;font-weight:700;fill:#2b2f36;text-anchor:middle}
+.floor-map .entry-t--en{font-size:4.2px;letter-spacing:.12em;fill:#9a3b2b}
+.floor-map .dim path{fill:none;stroke:#2b2f36b3;stroke-width:.35}
+.floor-map .dim .tk{stroke:#2b2f36;stroke-width:.8}
+.floor-map .dim-t{font-size:5px;fill:#2b2f36;text-anchor:middle;font-variant-numeric:tabular-nums}
+.floor-map .bubble circle{fill:#fbfaf7;stroke:#2b2f36;stroke-width:.5}
+.floor-map .bubble text{font-size:4.6px;font-weight:500;fill:#2b2f36;text-anchor:middle;dominant-baseline:central}
+.floor-map .scale rect{fill:#2b2f36}.floor-map .scale .w{fill:#fbfaf7;stroke:#2b2f36;stroke-width:.4}
+.floor-map .scale text{font-size:4.4px;fill:#2b2f36b3;text-anchor:middle}
+.floor-map .plan-t{font-size:5.4px;letter-spacing:.08em;fill:#2b2f36b3;text-anchor:end}
 .zone{cursor:pointer;outline:none}
-.zone rect{stroke:#fff;stroke-width:1.2;opacity:.62;transition:opacity .2s}
-.zone text{font-size:14px;font-weight:700;fill:#141b2bb3;text-anchor:middle;dominant-baseline:central;pointer-events:none}
-.zone:hover rect,.zone:focus-visible rect{opacity:.9}
-.zone[aria-pressed=true] rect{opacity:1;stroke:var(--ink);stroke-width:1.6}
-.zone:focus-visible rect{stroke:var(--ink);stroke-dasharray:3 2}
-.zone--C rect,.zone-btn--C .sw{fill:#f08ce8;background:#f08ce8}
-.zone--A rect,.zone-btn--A .sw{fill:#c4ec86;background:#c4ec86}
-.zone--B rect,.zone-btn--B .sw{fill:#93a8f5;background:#93a8f5}
-.zone--R rect,.zone-btn--R .sw{fill:#f58a8a;background:#f58a8a}
-.floor-tip{position:absolute;z-index:2;transform:translate(-50%,calc(-100% - 12px));padding:6px 12px;border-radius:99px;background:var(--ink);color:#fff;font-size:.82rem;white-space:nowrap;pointer-events:none}
+.zone rect{stroke:none;transition:filter .2s}
+.zone text{text-anchor:middle;dominant-baseline:central;pointer-events:none}
+.zone .zn{font-size:8.4px;font-weight:700;fill:#22262d;letter-spacing:-.02em}
+.zone .zs{font-size:5.2px;fill:#22262d99}
+.zone:hover rect{filter:brightness(.95)}
+.zone[aria-pressed=true] rect{filter:brightness(.9) saturate(1.25);stroke:#9a3b2b;stroke-width:1.4}
+.zone[aria-pressed=true] .zn{fill:#9a3b2b}
+.zone:focus-visible rect{stroke:#9a3b2b;stroke-width:1;stroke-dasharray:3 2}
+.zone--C rect,.zone-btn--C .sw{fill:#f1e6c8;background:#f1e6c8}
+.zone--A rect,.zone-btn--A .sw{fill:#e7c7ab;background:#e7c7ab}
+.zone--B rect,.zone-btn--B .sw{fill:#cddeec;background:#cddeec}
+.zone--R rect{fill:url(#tile)}
+.zone-btn--R .sw{background:#e4e5e4 linear-gradient(90deg,#1d2a4424 1px,transparent 1px) 0 0/5px 5px}
+.floor-tip{position:absolute;z-index:2;transform:translate(-50%,calc(-100% - 12px));padding:6px 12px;border-radius:4px;background:#2b2f36;color:#fff;font-size:.82rem;white-space:nowrap;pointer-events:none}
 .zone-panel{display:grid;gap:14px}
 .zone-info{min-height:180px;padding:26px;border-radius:var(--radius);background:var(--glass);border:1px solid var(--edge);-webkit-backdrop-filter:var(--blur);backdrop-filter:var(--blur);box-shadow:0 0 0 1px #141b2b0d,inset 0 1px 0 #fff,0 24px 50px -28px #1b2a4a40}
 .zone-info h2{margin:0 0 16px;font-size:1.35rem;font-weight:500;letter-spacing:-.02em}
@@ -411,7 +428,7 @@ header nav{min-height:68px}
 .zone-btn{display:flex;align-items:center;gap:10px;width:100%;padding:11px 16px;border:1px solid #141b2b14;border-radius:14px;background:#ffffff8c;font:inherit;font-size:.92rem;color:var(--ink);text-align:left;cursor:pointer;transition:background-color .2s,border-color .2s}
 .zone-btn:hover{background:#fff}
 .zone-btn[aria-pressed=true]{border-color:var(--ink);background:#fff;font-weight:500}
-.zone-btn .sw{width:14px;height:14px;border-radius:4px;flex:none}
+.zone-btn .sw{width:14px;height:14px;border-radius:2px;border:1px solid #2b2f3633;flex:none}
 .zone-btn em{margin-left:auto;font-style:normal;font-size:.8rem;color:var(--muted)}
 .floor-note{margin:0;font-size:.84rem;color:var(--faint)}
 @media (max-width:820px){.floor{grid-template-columns:minmax(0,1fr)}.floor-map{max-height:none}}
