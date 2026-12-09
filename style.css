@@ -345,6 +345,8 @@ header nav{min-height:68px}
   .home .poster h1 .title-line{transform:none;transform-origin:center}
   .home .poster{align-self:stretch;display:flex;flex-direction:column;justify-content:center;min-height:0}
   .home .poster h1{width:100%;min-width:0;transform-origin:center}
+  /* crisp glyph edges on phones: no outline/shadow filter (it blurred under the vertical stretch), lighter white */
+  .home .title--glass .letter{filter:none;background-image:linear-gradient(150deg,#fffef8a6,#f1f8ff80 68%,#eef7ff99),var(--glass-image)}
   .kv-foot{grid-template-columns:minmax(0,1fr) auto;row-gap:10px}
   .kv-info{column-gap:22px}
   .kv-info dd{font-size:.86rem}
