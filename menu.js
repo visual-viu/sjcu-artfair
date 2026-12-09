@@ -1,14 +1,23 @@
 const menus = document.querySelectorAll('.nav-group');
 const canHover = matchMedia('(hover: hover) and (pointer: fine)');
 
+// Desktop hover: open at once, close after a short grace period so the pointer
+// can travel from the menu item into its dropdown (even on a diagonal path).
+const CLOSE_DELAY = 300;
 for (const menu of menus) {
+  let closeTimer;
   menu.addEventListener('pointerenter', (event) => {
-    if (canHover.matches && event.pointerType === 'mouse') menu.open = true;
+    if (!canHover.matches || event.pointerType !== 'mouse') return;
+    clearTimeout(closeTimer);
+    for (const other of menus) if (other !== menu) other.open = false;
+    menu.open = true;
   });
   menu.addEventListener('pointerleave', (event) => {
-    if (canHover.matches && event.pointerType === 'mouse' && !menu.contains(document.activeElement)) {
-      menu.open = false;
-    }
+    if (!canHover.matches || event.pointerType !== 'mouse') return;
+    clearTimeout(closeTimer);
+    closeTimer = setTimeout(() => {
+      if (!menu.matches(':hover') && !menu.contains(document.activeElement)) menu.open = false;
+    }, CLOSE_DELAY);
   });
 }
 
