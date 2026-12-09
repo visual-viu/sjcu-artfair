@@ -33,14 +33,22 @@ syncBackground();
 const title = document.querySelector('#title');
 const backdrop = new Image();
 let glassImage;
+const phone = matchMedia('(max-width: 650px)');
 function fitTitle() {
+  // Phones: no horizontal stretch; size the title so ART just fills the width
+  // (FAIR is wider and may be cropped at both edges), capped by the CSS size.
+  title.style.fontSize = '';
+  if (phone.matches && title.children[0].offsetWidth) {
+    const cap = parseFloat(getComputedStyle(title).fontSize);
+    title.style.fontSize = Math.min(cap, cap * title.clientWidth * 1.02 / title.children[0].offsetWidth) + 'px';
+  }
   const body = document.body.getBoundingClientRect();
   const cover = glassImage ? Math.max(body.width / backdrop.naturalWidth, body.height / backdrop.naturalHeight) : 0;
   const width = backdrop.naturalWidth * cover;
   const height = backdrop.naturalHeight * cover;
   for (const line of title.children) {
     if (!line.offsetWidth) continue;
-    const stretch = (title.clientWidth - 2) / line.offsetWidth;
+    const stretch = phone.matches ? 1 : (title.clientWidth - 2) / line.offsetWidth;
     line.style.setProperty('--fit', stretch);
     if (!glassImage) continue;
     const rect = line.getBoundingClientRect();
@@ -71,6 +79,7 @@ backdrop.addEventListener('load', () => {
 });
 backdrop.src = '/intro-v3.webp';
 new ResizeObserver(fitTitle).observe(document.body);
+phone.addEventListener('change', fitTitle);
 document.fonts.ready.then(fitTitle);
 // Countdown to the opening day (Korea time).
 const countdown = document.querySelector('#countdown');
