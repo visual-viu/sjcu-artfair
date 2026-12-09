@@ -499,3 +499,8 @@ header nav{min-height:68px}
 @keyframes zone-roll{to{transform:scaleX(1)}}
 .zone-info h2{transition:none}
 @media (max-width:650px){.zone-list{display:none}}
+/* iOS Safari 26 draws page content under the status bar; give it a solid header colour to sample
+   and cover the strip above the sticky header so scrolled content never shows there. */
+html:has(body.sub){background:#f3f4f7}
+.sub>header{background:#f3f4f7}
+.sub>header::before{content:"";position:absolute;left:0;right:0;bottom:100%;height:100vh;background:#f3f4f7;pointer-events:none}
