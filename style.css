@@ -385,6 +385,7 @@ header nav{min-height:68px}
 .floor-map .off-t{font-size:6px;letter-spacing:.06em;fill:#1d2a4480;text-anchor:middle;dominant-baseline:middle}
 .floor-map .axes path{stroke:#9a3b2b59;stroke-width:.4;stroke-dasharray:8 2 1.5 2;pointer-events:none}
 .floor-map .part path{fill:none;stroke:#2b2f36;stroke-width:.6;stroke-dasharray:3 2;pointer-events:none}
+.floor-map .pwall path{fill:none;stroke:#2b2f36;stroke-width:1.6;stroke-linecap:square;pointer-events:none}
 .floor-map .wall{fill:none;stroke:#2b2f36;stroke-width:3.2;stroke-linecap:square;pointer-events:none}
 .floor-map .wall--in{stroke-width:1.8}
 .floor-map .col rect{fill:#2b2f36;pointer-events:none}
