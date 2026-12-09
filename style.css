@@ -82,10 +82,9 @@ details{padding:12px 0;border-bottom:1px solid var(--line)}summary{cursor:pointe
 
 }
 .home .visit-strip {
-  padding: 14px clamp(12px, 2vw, 24px);
+  padding: 14px 0 0;
   border: 0;
-  border-radius: 8px;
-  background: #f3f7fce3;
+  background: none;
 }
 .home .visit-strip a { background: transparent; }
 .home .hero-label {
@@ -220,3 +219,5 @@ header { position: relative; z-index: 2; }
 @media (max-width: 360px) {
   .home .visit-strip { align-items: flex-start; flex-direction: column; }
 }
+.home .visit-strip small { color: #172538; font-weight: 500; }
+.home .visit-strip p { text-shadow: 0 0 12px #f3f7fc, 0 0 3px #f3f7fcb3; }
