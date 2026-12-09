@@ -324,7 +324,7 @@ header nav{min-height:68px}
 .kv-when{text-align:right}
 .kv-when strong{display:block;white-space:nowrap;font:700 clamp(2.2rem,4.4vw,4rem)/.95 SpokaHanSansNeo,sans-serif;letter-spacing:-.035em}
 .home .poster{grid-area:poster;align-self:center}
-.home .poster h1{font-size:min(30vw,32svh)}
+.home .poster h1{font-size:min(36vw,36svh);line-height:.8;--track:-.06em}
 /* lift the glass title off the busy video */
 .home .title--glass .letter{filter:drop-shadow(.7px 0 0 #ffffff66) drop-shadow(-.7px 0 0 #ffffff66) drop-shadow(0 .7px 0 #ffffff66) drop-shadow(0 -.7px 0 #ffffff66) drop-shadow(0 .06em .12em #0f1f3d38)}
 .kv-foot{grid-area:foot;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:clamp(18px,3vw,44px);padding-top:clamp(12px,2svh,18px);border-top:1px solid #0f1f3d40}

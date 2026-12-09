@@ -35,12 +35,13 @@ const backdrop = new Image();
 let glassImage;
 const phone = matchMedia('(max-width: 650px)');
 function fitTitle() {
-  // Phones: no horizontal stretch; size the title so ART just fills the width
-  // (FAIR is wider and may be cropped at both edges), capped by the CSS size.
+  // Phones: no horizontal stretch; size the title so its widest line fits the width
+  // (so F and R stay visible), capped by the CSS size.
   title.style.fontSize = '';
   if (phone.matches && title.children[0].offsetWidth) {
     const cap = parseFloat(getComputedStyle(title).fontSize);
-    title.style.fontSize = Math.min(cap, cap * title.clientWidth * 1.02 / title.children[0].offsetWidth) + 'px';
+    const widest = Math.max(...[...title.children].map(line => line.offsetWidth));
+    title.style.fontSize = Math.min(cap, cap * title.clientWidth / widest) + 'px';
   }
   // Phones: stretch the title vertically so it nearly fills the space between top and bottom text.
   let tall = 1;
