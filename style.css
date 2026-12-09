@@ -59,24 +59,6 @@ summary{cursor:pointer}
   color: #f7faff;
 
 }
-.home .hero-label, .home .visit-strip p, .home .visit-strip a {
-  color: #172538;
-
-}
-.home .visit-strip {
-  padding: 14px 0 0;
-  border: 0;
-  background: none;
-}
-.home .visit-strip a { background: transparent; }
-.home .hero-label {
-  display: table;
-  max-width: 100%;
-  padding: 3px 8px;
-  border-radius: 4px;
-  background: #f3f7fce3;
-}
-.home .visit-strip a:hover { color: #284e79; }
 .letter {
   display: inline-block;
   /* paint box larger than any glyph overhang so the glass fill covers the whole letter */
@@ -117,10 +99,6 @@ summary{cursor:pointer}
   .home .title--glass .letter { background: none; color: CanvasText; filter: none; }
 }
 
-@media (max-width: 360px) {
-  .home .visit-strip { align-items: flex-start; flex-direction: column; }
-}
-.home .visit-strip small { color: #172538; font-weight: 500; }
 
 
 /* ===== Sub pages: dark glassmorphism + grain ===== */
@@ -331,3 +309,39 @@ header nav{min-height:68px}
 /* Intro title tracking: positive gap between letters (no trailing space after the last one). */
 .home .poster h1 { letter-spacing: 0; --track: .08em; }
 .home .poster h1 .letter:not(:last-child) { margin-right: calc(var(--track) - .15em); }
+
+/* ===== Home: poster layout, type anchored to the corners around the title ===== */
+.home .hero{display:flex;align-items:stretch;padding:clamp(14px,2.2vw,30px) 0 clamp(18px,2.6vw,34px)}
+.home .kv{display:grid;grid-template-columns:auto minmax(0,1fr) auto;grid-template-rows:minmax(0,1fr) auto;
+  grid-template-areas:"name poster side" "foot foot foot";column-gap:clamp(16px,3vw,48px);row-gap:clamp(14px,2vw,26px);color:#0f1f3d}
+.kv p,.kv dl,.kv dd{margin:0}
+.kv-name{grid-area:name;align-self:start;writing-mode:vertical-rl;text-orientation:sideways;
+  font:400 min(3.9vw,5.6svh)/1.06 PartialSans,SpokaHanSansNeo,sans-serif;letter-spacing:.01em}
+.kv-name span{display:block}
+.home .poster{grid-area:poster;align-self:center}
+.home .poster h1{font-size:min(21vw,33svh)}
+.kv-side{grid-area:side;display:flex;flex-direction:column;align-items:flex-end;gap:clamp(16px,3svh,34px)}
+.kv-count{display:flex;align-items:baseline;gap:10px;white-space:nowrap;font-weight:700}
+.kv-count span{font-size:.8rem;letter-spacing:.04em}
+.kv-count strong{font-size:clamp(1.3rem,2.1vw,2rem);line-height:1}
+.kv-dates>span[aria-hidden]{display:block;writing-mode:vertical-rl;transform:rotate(180deg);white-space:nowrap;
+  font:700 min(4.6vw,6.6svh)/.98 SpokaHanSansNeo,sans-serif;letter-spacing:-.02em}
+.kv-dates>span[aria-hidden]>span{display:block}
+.kv-foot{grid-area:foot;display:flex;align-items:flex-end;justify-content:space-between;gap:24px}
+.kv-en{font:700 clamp(1.2rem,2.3vw,2.2rem)/1.04 SpokaHanSansNeo,sans-serif;letter-spacing:-.01em}
+.kv-info{display:flex;flex-direction:column;align-items:flex-end;gap:12px;text-align:right;font-size:.92rem;line-height:1.5}
+.kv-info dl{display:grid;gap:6px}
+.kv-info dt{font-size:.74rem;font-weight:700;letter-spacing:.04em;opacity:.7}
+.kv-info dd{font-weight:500}
+.kv-info .pill{color:#0f1f3d;border-color:currentColor;background:#ffffff59}
+.kv-info .pill:hover{background:#fff}
+@media (max-width:650px){
+  .home .kv{grid-template-columns:auto minmax(0,1fr) auto;grid-template-rows:auto minmax(0,1fr) auto;
+    grid-template-areas:"name . side" "poster poster poster" "foot foot foot"}
+  .kv-name{font-size:6.2vw}
+  .kv-dates>span[aria-hidden]{font-size:7.4vw}
+  .home .poster{margin-top:4px}
+  .home .poster h1{font-size:31vw}
+  .kv-foot{flex-direction:column;align-items:stretch;gap:18px}
+  .kv-info{align-items:flex-start;text-align:left}
+}
