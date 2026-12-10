@@ -482,3 +482,12 @@ header nav{min-height:68px}
 html:has(body.sub){background:#f3f4f7}
 .sub>header{background:#f3f4f7}
 .sub>header::before{content:"";position:absolute;left:0;right:0;bottom:100%;height:100vh;background:#f3f4f7;pointer-events:none}
+
+/* Frosted letters: blur the video only inside each glyph (backdrop blur masked to the text shape).
+   Fill + edge line move to ::after so no filter on .letter cuts the blur off from the video. */
+@supports ((-webkit-mask-clip:text) or (mask-clip:text)) and ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))) {
+  .home .title--glass .letter{position:relative;background:none;filter:none}
+  .home .title--glass .letter::before,.home .title--glass .letter::after{content:attr(data-l);position:absolute;inset:0;padding:inherit;color:transparent;pointer-events:none}
+  .home .title--glass .letter::before{-webkit-backdrop-filter:blur(2px);backdrop-filter:blur(2px);-webkit-mask-image:linear-gradient(#000,#000);mask-image:linear-gradient(#000,#000);-webkit-mask-clip:text;mask-clip:text}
+  .home .title--glass .letter::after{background-image:linear-gradient(150deg,#fffef8d9,#f1f8ffa6 68%,#eef7ffbf);-webkit-background-clip:text;background-clip:text;filter:drop-shadow(.7px 0 0 #ffffff66) drop-shadow(-.7px 0 0 #ffffff66) drop-shadow(0 .7px 0 #ffffff66) drop-shadow(0 -.7px 0 #ffffff66) drop-shadow(-.04em .015em .06em #0f1f3d26)}
+}
