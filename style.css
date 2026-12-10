@@ -491,11 +491,11 @@ html:has(body.sub){background:#f3f4f7}
 @supports ((-webkit-mask-clip:text) or (mask-clip:text)) and ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))) {
   .home .title--glass .letter{color:transparent;-webkit-text-stroke:0;text-shadow:none}
   .home .title--glass .letter::before,.home .title--glass .letter::after,.home .title--glass .lb{content:attr(data-l);display:block;position:absolute;inset:0;padding:inherit;color:transparent;pointer-events:none}
-  .home .title--glass .letter::before{text-shadow:0 .015em .04em #0f1f3d38,0 .05em .11em #0f1f3d24;
+  .home .title--glass .letter::before{text-shadow:0 .01em .03em #2a3a6a2e,0 .05em .16em #2a3a6a24;
     -webkit-mask-image:linear-gradient(#000,#000),linear-gradient(#000,#000);-webkit-mask-clip:text,border-box;-webkit-mask-composite:xor;
     mask-image:linear-gradient(#000,#000),linear-gradient(#000,#000);mask-clip:text,border-box;mask-composite:exclude}
-  .home .title--glass .lb{-webkit-backdrop-filter:blur(2px) saturate(1.25) brightness(1.06);backdrop-filter:blur(2px) saturate(1.25) brightness(1.06);
+  .home .title--glass .lb{-webkit-backdrop-filter:blur(18px) saturate(1.3) brightness(1.18);backdrop-filter:blur(18px) saturate(1.3) brightness(1.18);
     -webkit-mask-image:linear-gradient(#000,#000);mask-image:linear-gradient(#000,#000);-webkit-mask-clip:text;mask-clip:text}
-  .home .title--glass .letter::after{color:#ffffff1a;-webkit-text-stroke:.012em #ffffffa6}
+  .home .title--glass .letter::after{color:#ffffff4d;-webkit-text-stroke:1px #ffffffb3}
 }
 .home main,.home .hero{min-height:0}
