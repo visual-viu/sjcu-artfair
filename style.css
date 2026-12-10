@@ -483,11 +483,18 @@ html:has(body.sub){background:#f3f4f7}
 .sub>header{background:#f3f4f7}
 .sub>header::before{content:"";position:absolute;left:0;right:0;bottom:100%;height:100vh;background:#f3f4f7;pointer-events:none}
 
-/* Frosted letters: blur the video only inside each glyph (backdrop blur masked to the text shape).
-   Fill + edge line move to ::after so no filter on .letter cuts the blur off from the video. */
+/* Glass letters: very light #fff 10% fill, bright glass rim, frosted video inside, soft shadow outside.
+   Layers per letter: ::before = outer shadow (glyph interior masked out), .lb = frosted backdrop
+   (masked to the glyph), ::after = fill + rim. Nothing on .letter itself creates a backdrop root. */
+.home .title--glass .letter{position:relative;background:none;filter:none;color:#ffffff1a;-webkit-text-stroke:.012em #ffffffb3;text-shadow:0 .02em .05em #0f1f3d33}
+.home .title--glass .lb{display:none}
 @supports ((-webkit-mask-clip:text) or (mask-clip:text)) and ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))) {
-  .home .title--glass .letter{position:relative;background:none;filter:none}
-  .home .title--glass .letter::before,.home .title--glass .letter::after{content:attr(data-l);position:absolute;inset:0;padding:inherit;color:transparent;pointer-events:none}
-  .home .title--glass .letter::before{-webkit-backdrop-filter:blur(2px);backdrop-filter:blur(2px);-webkit-mask-image:linear-gradient(#000,#000);mask-image:linear-gradient(#000,#000);-webkit-mask-clip:text;mask-clip:text}
-  .home .title--glass .letter::after{background-image:linear-gradient(150deg,#fffef8d9,#f1f8ffa6 68%,#eef7ffbf);-webkit-background-clip:text;background-clip:text;filter:drop-shadow(.7px 0 0 #ffffff66) drop-shadow(-.7px 0 0 #ffffff66) drop-shadow(0 .7px 0 #ffffff66) drop-shadow(0 -.7px 0 #ffffff66) drop-shadow(-.04em .015em .06em #0f1f3d26)}
+  .home .title--glass .letter{color:transparent;-webkit-text-stroke:0;text-shadow:none}
+  .home .title--glass .letter::before,.home .title--glass .letter::after,.home .title--glass .lb{content:attr(data-l);display:block;position:absolute;inset:0;padding:inherit;color:transparent;pointer-events:none}
+  .home .title--glass .letter::before{text-shadow:0 .015em .04em #0f1f3d38,0 .05em .11em #0f1f3d24;
+    -webkit-mask-image:linear-gradient(#000,#000),linear-gradient(#000,#000);-webkit-mask-clip:text,border-box;-webkit-mask-composite:xor;
+    mask-image:linear-gradient(#000,#000),linear-gradient(#000,#000);mask-clip:text,border-box;mask-composite:exclude}
+  .home .title--glass .lb{-webkit-backdrop-filter:blur(2px) saturate(1.25) brightness(1.06);backdrop-filter:blur(2px) saturate(1.25) brightness(1.06);
+    -webkit-mask-image:linear-gradient(#000,#000);mask-image:linear-gradient(#000,#000);-webkit-mask-clip:text;mask-clip:text}
+  .home .title--glass .letter::after{color:#ffffff1a;-webkit-text-stroke:.012em #ffffffa6}
 }
