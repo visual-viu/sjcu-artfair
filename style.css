@@ -504,4 +504,4 @@ html:has(body.sub){background:#f3f4f7}
 .post-content .info-grid{grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
 /* I and R have flat facing sides, so at the tight tracking they fuse; give that pair a little air
    (line widths are refit by fitTitle, so the sizes follow automatically) */
-.home .poster h1 .title-line:last-child .letter:last-child{margin-left:.07em}
+.home .poster h1 .title-line:last-child .letter:last-child{margin-left:calc(4px / var(--fit, 1))}
