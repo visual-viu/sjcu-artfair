@@ -498,3 +498,4 @@ html:has(body.sub){background:#f3f4f7}
     -webkit-mask-image:linear-gradient(#000,#000);mask-image:linear-gradient(#000,#000);-webkit-mask-clip:text;mask-clip:text}
   .home .title--glass .letter::after{color:#ffffff1a;-webkit-text-stroke:.012em #ffffffa6}
 }
+.home main,.home .hero{min-height:0}
