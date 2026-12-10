@@ -547,3 +547,8 @@ html:has(body.sub){background:#f3f4f7}
   .kv-actions .pill{text-align:center;justify-content:center}
   .pa-long{display:none}
 }
+/* live indicator next to 실시간 집계 (same pulse as the home badge) */
+.as-asof.is-live{display:inline-flex;align-items:center;gap:7px;color:#3a4558}
+.live-dot{width:7px;height:7px;border-radius:50%;background:#2fbf71;box-shadow:0 0 0 0 #2fbf71aa;animation:pa-pulse-g 1.8s ease-out infinite}
+@keyframes pa-pulse-g{70%{box-shadow:0 0 0 7px #2fbf7100}100%{box-shadow:0 0 0 0 #2fbf7100}}
+@media (prefers-reduced-motion:reduce){.live-dot{animation:none}}

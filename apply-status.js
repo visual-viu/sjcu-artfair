@@ -37,6 +37,8 @@
     box.querySelector('[data-apply-list]').innerHTML = rows.map(function (r, i) {
       return '<li><i class="as-dot ' + slot(r[0], i) + '" aria-hidden="true"></i><span>' + esc(r[0]) + '</span><strong>' + r[1] + '명</strong></li>';
     }).join('');
-    box.querySelector('[data-apply-asof]').textContent = '실시간 집계';
+    var asof = box.querySelector('[data-apply-asof]');
+    asof.innerHTML = '<i class="live-dot" aria-hidden="true"></i>실시간 집계';
+    asof.classList.add('is-live');
   }).catch(function () {});
 })();
