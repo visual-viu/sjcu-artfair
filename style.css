@@ -548,3 +548,10 @@ html:has(body.sub){background:#f3f4f7}
 .as-4{background:#142459}.as-5{background:#6DF0D2}
 .as-foot{margin:16px 0 0 !important;font-size:.82rem;line-height:1.6;color:#8a93a6}
 .as-foot+.as-note{margin-top:6px !important}
+/* note under the home application badge */
+.apply-wrap{position:relative;display:flex;flex-direction:column}
+.apply-note{position:absolute;top:calc(100% + 5px);right:0;white-space:nowrap;font-size:.7rem;font-weight:500;color:#0f1f3d;opacity:.75}
+@media (max-width:650px){
+  .apply-wrap .pill--apply{justify-content:center}
+  .apply-note{position:static;width:0;min-width:100%;margin-top:4px;text-align:center;font-size:.62rem;white-space:normal;word-break:keep-all;line-height:1.35}
+}
