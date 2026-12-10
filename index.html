@@ -58,6 +58,8 @@ function fitTitle() {
 // See-through glass letters: a translucent white fill clipped to the glyphs, so the video moves behind them.
 if (CSS.supports('background-clip', 'text') || CSS.supports('-webkit-background-clip', 'text')) title.classList.add('title--glass');
 fitTitle();
+// After the fall, drop the animation so the browser re-renders the (possibly stretched) glass letters sharply.
+title.lastElementChild.lastElementChild.addEventListener('animationend', () => title.classList.add('landed'), { once: true });
 // Refit whenever the page or a title line changes size (the web font can swap in late).
 const refit = new ResizeObserver(() => requestAnimationFrame(fitTitle));
 refit.observe(document.body);

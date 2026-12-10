@@ -499,3 +499,9 @@ html:has(body.sub){background:#f3f4f7}
   .home .title--glass .letter::after{color:#ffffff4d;-webkit-text-stroke:1px #ffffffb3}
 }
 .home main,.home .hero{min-height:0}
+.landed .letter{animation:none}
+@media (max-width:650px){
+  /* stretched on phones: crisper rim + a hairline just outside it so the edge stays defined */
+  .home .title--glass .letter::after{-webkit-text-stroke:1.5px #ffffffe0}
+  .home .title--glass .letter::before{text-shadow:0 0 .7px #0f1f3d66,0 .01em .03em #2a3a6a2e,0 .05em .16em #2a3a6a24}
+}
