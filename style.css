@@ -525,7 +525,7 @@ html:has(body.sub){background:#f3f4f7}
 .as-total strong{font-size:2.4rem;font-weight:300;letter-spacing:-.03em;color:#141b2b;margin-right:4px}
 .as-bar{display:flex;gap:3px;height:12px;border-radius:99px;overflow:hidden}
 .as-seg{display:block;min-width:6px}
-.as-0{background:#19AADE}.as-1{background:#DB4CB2}.as-2{background:#F2EA2E}.as-3{background:#1DE4BD}
+.as-0{background:#19AADE}.as-1{background:#DB4CB2}.as-2{background:#1DE4BD}.as-3{background:#B8BEC9}
 .as-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px 18px;margin:16px 0 0;padding:0;list-style:none}
 .as-list li{display:flex;align-items:center;gap:8px;font-size:.95rem;color:#3a4558}
 .as-list strong{margin-left:auto;font-weight:500;color:#141b2b}
