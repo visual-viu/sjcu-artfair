@@ -14,7 +14,7 @@
 <div class="poster"><h1 id="title" aria-label="ART FAIR"><span class="title-line"><span class="letter" style="--letter-index:0" data-l="A"><span class="lb" aria-hidden="true">A</span>A</span><span class="letter" style="--letter-index:1" data-l="R"><span class="lb" aria-hidden="true">R</span>R</span><span class="letter" style="--letter-index:2" data-l="T"><span class="lb" aria-hidden="true">T</span>T</span></span><span class="title-line"><span class="letter" style="--letter-index:3" data-l="F"><span class="lb" aria-hidden="true">F</span>F</span><span class="letter" style="--letter-index:4" data-l="A"><span class="lb" aria-hidden="true">A</span>A</span><span class="letter" style="--letter-index:5" data-l="I"><span class="lb" aria-hidden="true">I</span>I</span><span class="letter" style="--letter-index:6" data-l="R"><span class="lb" aria-hidden="true">R</span>R</span></span></h1></div>
 <div class="kv-foot">
 <dl class="kv-info"><div><dt>장소</dt><dd>세종대학교 광개토관 지하 1층 갤러리</dd></div><div class="kv-dept"><dt>참여 학과</dt><dd>AI창작, 만화애니메이션, AI실무활용</dd></div></dl>
-<a class="pill" href="/about/visit/">관람 안내</a>
+<div class="kv-actions"><a class="pill pill--apply" href="/news/application/" data-until="2026-12-14T00:00:00+09:00"><i aria-hidden="true"></i><span class="pa-long">AI창작학과 </span><strong>13명</strong> 신청 중<span class="pa-long"> · 12/13 마감</span></a><a class="pill" href="/about/visit/">관람 안내</a></div>
 </div>
 </div></section></main>
 <script>
@@ -57,6 +57,8 @@ function fitTitle() {
 }
 // See-through glass letters: a translucent white fill clipped to the glyphs, so the video moves behind them.
 if (CSS.supports('background-clip', 'text') || CSS.supports('-webkit-background-clip', 'text')) title.classList.add('title--glass');
+// application badge hides itself after the deadline
+document.querySelectorAll('[data-until]').forEach(el => { if (Date.now() >= Date.parse(el.dataset.until)) el.remove(); });
 fitTitle();
 // After the fall, drop the animation so the browser re-renders the (possibly stretched) glass letters sharply.
 title.lastElementChild.lastElementChild.addEventListener('animationend', () => title.classList.add('landed'), { once: true });
