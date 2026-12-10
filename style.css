@@ -505,3 +505,5 @@ html:has(body.sub){background:#f3f4f7}
   .home .title--glass .letter::after{color:#ffffff73;-webkit-text-stroke:.5px #ffffffe6}
   .home .title--glass .letter::before{text-shadow:0 0 .7px #0f1f3d66,0 .01em .03em #2a3a6a2e,0 .05em .16em #2a3a6a24}
 }
+.post-note{margin:0 0 20px;padding:14px 18px;border-left:3px solid var(--ink);border-radius:0 12px 12px 0;background:#ffffff99;color:var(--ink)}
+.post-content .info-grid{grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
