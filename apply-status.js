@@ -1,5 +1,5 @@
 // Live AI창작학과 application count from the published Google Sheet (분야,인원).
-// The numbers already in the page stay as a fallback if the sheet cannot be read.
+// Nothing is shown until the sheet is read; if it cannot be read, the count is left out entirely.
 (function () {
   var URL = 'https://docs.google.com/spreadsheets/d/e/2PACX-1vSYxum5ED29mgz4X7WveNL3vRD9ImJBhzT7z_gtZst_orWaBGQJ9RxaMA5yKrEI_ukWOvIOQhCLNEUo/pub?gid=1001&single=true&output=csv';
   // display order and color slot (as-0 … as-3); other categories follow in sheet order
@@ -32,9 +32,9 @@
   document.querySelectorAll('.pill--apply.is-loading').forEach(function (p) {
     if (!p.querySelector('[data-apply-badge]')) p.classList.remove('is-loading');
   });
-  // the post's numbers also wait for the sheet; on failure the built-in numbers show, without a date label
   function showBox() { if (box) box.classList.remove('is-loading'); }
-  var timer = setTimeout(function () { showBadges(null); showBox(); }, 5000);
+  function dropBox() { if (box) { box.remove(); box = null; } }
+  var timer = setTimeout(function () { showBadges(null); dropBox(); }, 5000);
 
   fetch(URL).then(function (r) { if (!r.ok) throw r.status; return r.text(); }).then(function (csv) {
     var rows = parse(csv);
@@ -59,5 +59,5 @@
     asof.innerHTML = '<i class="live-dot" aria-hidden="true"></i>실시간 집계';
     asof.classList.add('is-live');
     showBox();
-  }).catch(function () { clearTimeout(timer); if (badges.length) showBadges(null); showBox(); });
+  }).catch(function () { clearTimeout(timer); if (badges.length) showBadges(null); dropBox(); });
 })();

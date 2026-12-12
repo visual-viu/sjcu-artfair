@@ -557,5 +557,5 @@ html:has(body.sub){background:#f3f4f7}
 .kv-foot .pill--apply.is-loading{opacity:0;pointer-events:none}
 /* post status: numbers fade in once the live sheet is read */
 .apply-status .as-total,.apply-status .as-bar,.apply-status .as-list{transition:opacity .35s}
-.apply-status.is-loading .as-total,.apply-status.is-loading .as-bar,.apply-status.is-loading .as-list{opacity:0}
+.apply-status.is-loading{display:none}
 .as-asof:empty{display:none}
