@@ -555,3 +555,7 @@ html:has(body.sub){background:#f3f4f7}
 /* home badge waits for the live count instead of flashing a default number */
 .kv-foot .pill--apply{transition:opacity .35s,background-color .15s,color .15s}
 .kv-foot .pill--apply.is-loading{opacity:0;pointer-events:none}
+/* post status: numbers fade in once the live sheet is read */
+.apply-status .as-total,.apply-status .as-bar,.apply-status .as-list{transition:opacity .35s}
+.apply-status.is-loading .as-total,.apply-status.is-loading .as-bar,.apply-status.is-loading .as-list{opacity:0}
+.as-asof:empty{display:none}

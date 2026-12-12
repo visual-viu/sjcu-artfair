@@ -32,7 +32,9 @@
   document.querySelectorAll('.pill--apply.is-loading').forEach(function (p) {
     if (!p.querySelector('[data-apply-badge]')) p.classList.remove('is-loading');
   });
-  var timer = setTimeout(function () { showBadges(null); }, 5000);
+  // the post's numbers also wait for the sheet; on failure the built-in numbers show, without a date label
+  function showBox() { if (box) box.classList.remove('is-loading'); }
+  var timer = setTimeout(function () { showBadges(null); showBox(); }, 5000);
 
   fetch(URL).then(function (r) { if (!r.ok) throw r.status; return r.text(); }).then(function (csv) {
     var rows = parse(csv);
@@ -56,5 +58,6 @@
     var asof = box.querySelector('[data-apply-asof]');
     asof.innerHTML = '<i class="live-dot" aria-hidden="true"></i>실시간 집계';
     asof.classList.add('is-live');
-  }).catch(function () { clearTimeout(timer); if (badges.length) showBadges(null); });
+    showBox();
+  }).catch(function () { clearTimeout(timer); if (badges.length) showBadges(null); showBox(); });
 })();
