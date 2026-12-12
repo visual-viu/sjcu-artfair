@@ -552,3 +552,6 @@ html:has(body.sub){background:#f3f4f7}
 .live-dot{width:7px;height:7px;border-radius:50%;background:#2fbf71;box-shadow:0 0 0 0 #2fbf71aa;animation:pa-pulse-g 1.8s ease-out infinite}
 @keyframes pa-pulse-g{70%{box-shadow:0 0 0 7px #2fbf7100}100%{box-shadow:0 0 0 0 #2fbf7100}}
 @media (prefers-reduced-motion:reduce){.live-dot{animation:none}}
+/* home badge waits for the live count instead of flashing a default number */
+.kv-foot .pill--apply{transition:opacity .35s,background-color .15s,color .15s}
+.kv-foot .pill--apply.is-loading{opacity:0;pointer-events:none}

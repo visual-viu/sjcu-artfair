@@ -19,15 +19,31 @@
     return rows;
   }
 
+  // home badge starts hidden with no number, so a stale count never flashes;
+  // it appears with the live count, or without a number if the sheet cannot be read
+  function showBadges(total) {
+    badges.forEach(function (b) {
+      var pill = b.closest('.pill--apply') || b.parentNode;
+      if (total == null) b.remove(); else b.textContent = total + '명';
+      pill.classList.remove('is-loading');
+    });
+    badges = [];
+  }
+  document.querySelectorAll('.pill--apply.is-loading').forEach(function (p) {
+    if (!p.querySelector('[data-apply-badge]')) p.classList.remove('is-loading');
+  });
+  var timer = setTimeout(function () { showBadges(null); }, 5000);
+
   fetch(URL).then(function (r) { if (!r.ok) throw r.status; return r.text(); }).then(function (csv) {
     var rows = parse(csv);
-    if (!rows.length) return;
+    if (!rows.length) throw 'empty';
     rows.sort(function (a, b) {
       var x = ORDER.indexOf(a[0]), y = ORDER.indexOf(b[0]);
       return (x < 0 ? 99 : x) - (y < 0 ? 99 : y);
     });
     var total = rows.reduce(function (s, r) { return s + r[1]; }, 0);
-    badges.forEach(function (b) { b.textContent = total + '명'; });
+    clearTimeout(timer);
+    if (badges.length) showBadges(total);
     if (!box) return;
     var slot = function (t, i) { var k = ORDER.indexOf(t); return 'as-' + (k < 0 ? 4 + (i % 2) : k); };
     box.querySelector('[data-apply-total]').textContent = total;
@@ -40,5 +56,5 @@
     var asof = box.querySelector('[data-apply-asof]');
     asof.innerHTML = '<i class="live-dot" aria-hidden="true"></i>실시간 집계';
     asof.classList.add('is-live');
-  }).catch(function () {});
+  }).catch(function () { clearTimeout(timer); if (badges.length) showBadges(null); });
 })();
